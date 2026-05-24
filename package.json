@@ -1,0 +1,54 @@
+{
+  "name": "whisper-notes",
+  "version": "1.0.0",
+  "description": "whisper - a quiet stream-of-consciousness journal",
+  "main": "main.js",
+  "private": true,
+  "author": {
+    "name": "Yang Xingran"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^37.1.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.yangxingran.whisper",
+    "productName": "絮语",
+    "copyright": "© Yang Xingran",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "絮语",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "uninstallDisplayName": "絮语 ${version}",
+      "language": "2052"
+    }
+  }
+}
